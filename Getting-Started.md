@@ -1,5 +1,3 @@
-# Getting Started 🌿
-
 A compact checklist for pulling turtle-lib into any Paper plugin.
 
 ## 1️⃣ Clone or Download
