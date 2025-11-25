@@ -7,7 +7,7 @@ Keep `config.yml` (or any file) in sync without manually polling. `ConfigWatcher
 
 ## 🚀 Quick Setup
 ```java
-import com.hro_basti.pluginlib.config.ConfigWatcher;
+import com.github.hrobasti.turtlelib.helper.ConfigWatcher;
 
 public final class ExamplePlugin extends JavaPlugin {
     private ConfigWatcher watcher;
