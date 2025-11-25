@@ -1,8 +1,8 @@
-Print a MiniMessage-colored splash of ASCII art (or any text) each time your plugin boots. Best practice is to keep the content in `src/main/resources/banner.txt` so you can tweak it like any other resource. Gradients technically work, but most consoles render them poorly.
+Print a MiniMessage-colored splash of ASCII art (or any text) each time your plugin boots. Best practice is to keep the content in `src/main/resources/banner.txt` so you can tweak it like any other resource. Gradients technically work, but most consoles render them poorly—pick a single MiniMessage color for crisp output.
 
 ## ⚡ Quick Start
 ```java
-import com.hro_basti.pluginlib.banner.StartupBanner;
+import com.github.hrobasti.turtlelib.helper.StartupBanner;
 
 public final class ExamplePlugin extends JavaPlugin {
     @Override
@@ -54,6 +54,6 @@ Mix and match `.resource(...)`, `.addLine(...)`, and `.lines(...)` in the same b
 ## 🎨 Recommended MiniMessage Colors
 These single-color tags render cleanly in Paper consoles:
 
-`<dark_blue>` `<dark_green>` `<dark_aqua>` `<dark_red>` `<dark_purple>` `<gold>` `<gray>` `<dark_gray>` `<blue>` `<green>` `<aqua>` `<red>` `<light_purple>` `<yellow>` `<white>` `<black>`
+`<black>` `<dark_blue>` `<dark_green>` `<dark_aqua>` `<dark_red>` `<dark_purple>` `<gold>` `<gray>` `<dark_gray>` `<blue>` `<green>` `<aqua>` `<red>` `<light_purple>` `<yellow>` `<white>`
 
 Hex colors (e.g., `<#ff7e5f>`) and gradients remain available, but stick to one tag above if you care about perfect console fidelity.
