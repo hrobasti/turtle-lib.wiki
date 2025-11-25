@@ -1,4 +1,3 @@
-## Beschreibung 📝
 `ConfigWatcher` keeps `config.yml` (or any file) in sync without manual polling. It watches disk changes asynchronously and then switches back to the Bukkit main thread so your reload logic stays safe.
 
 ## Why Use It? 🎯
