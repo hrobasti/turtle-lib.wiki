@@ -1,52 +1,12 @@
-# Getting Started 🌿
+Pick a topic to deep-dive into:
 
-A compact checklist for pulling turtle-lib into any Paper plugin.
+- [Getting Started](getting-started.md) – cloning, building, publishing, and wiring the library into your plugin.
+- [Update Checker](update-checker.md) – configuring Modrinth/Hangar polling and handling provider results.
+- [Version Comparator](version-comparator.md) – semantic comparison rules and examples.
+- [Config Watcher](config-watcher.md) – builder options, threading model, and best practices for live reloads.
+- [Startup Banner](startup-banner.md) – render MiniMessage banners from resources or inline text.
+- [MessageService](message-service.md) – locale syncing, placeholders, and MiniMessage helpers.
+- [LangLoader](lang-loader.md) – low-level utilities for scanning bundled locales and syncing them to disk.
+- [ServerMatcher](server-matcher.md) – whitelist Paper/Minecraft versions and decide how to react when unsupported servers run your plugin.
 
-## 1️⃣ Clone or Download
-```bash
-git clone https://github.com/hrobasti/turtle-lib.git
-cd turtle-lib
-```
-
-## 2️⃣ Build the Library
-```powershell
-# Windows
-.\gradlew.bat clean build
-```
-```bash
-# macOS / Linux
-./gradlew clean build
-```
-Output lands in `build/libs/` (both regular + sources jars).
-
-## 3️⃣ (Optional) Publish Locally
-Need a Maven coordinate? Install to your local repo once:
-```bash
-./gradlew publishToMavenLocal
-```
-Use `mavenLocal()` in consumers to pick it up.
-
-## 4️⃣ Wire It Into Your Plugin
-```gradle
-repositories {
-    mavenLocal() // if you published locally
-    mavenCentral()
-    maven {
-        name = "papermc"
-        url = "https://repo.papermc.io/repository/maven-public/"
-    }
-}
-
-dependencies {
-    implementation("com.hro_basti.pluginlib:turtle-lib:1.0.0-SNAPSHOT")
-}
-```
-Prefer drop-ins? Copy the jar into `libs/` and reference it with `implementation(files("libs/turtle-lib-<version>.jar"))`.
-
-## 5️⃣ Pick Your Helpers
-- `UpdateChecker` ➜ Modrinth/Hangar release pings.
-- `VersionComparator` ➜ smart semantic comparisons.
-- `ConfigWatcher` ➜ async disk watcher with main-thread callbacks.
-- `StartupBanner` ➜ MiniMessage-colored ASCII art without manual boilerplate.
-
-Each component has its own wiki page below — mix and match as needed. Happy building! 🚀
+Need something else? Open an issue or PR with the docs you’d like to see added. Happy hacking! 🚀
