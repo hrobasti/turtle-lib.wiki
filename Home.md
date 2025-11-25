@@ -1,12 +1,12 @@
-Pick a topic on the navigation pane to deep-dive into:
+Use this page as the quick index to every turtle-lib helper and article.
 
-- Getting Started – cloning, building, publishing, and wiring the library into your plugin.
-- UpdateChecker – configuring Modrinth/Hangar polling and handling provider results.
-- VersionComparator – semantic comparison rules and examples.
-- ConfigWatcher – builder options, threading model, and best practices for live reloads.
-- StartupBanner – render MiniMessage banners from resources or inline text.
-- MessageService – locale syncing, placeholders, and MiniMessage helpers.
-- LangLoader – low-level utilities for scanning bundled locales and syncing them to disk.
-- ServerMatcher – whitelist Paper/Minecraft versions and decide how to react when unsupported servers run your plugin.
+- **Getting Started** – shows how to clone the repo, build the library, publish locally, and wire turtle-lib into any Paper plugin.
+- **Update Checker** – explains how to poll Modrinth or Hangar, tune prerelease handling, and surface update notices safely.
+- **Version Comparator** – documents the semantic-ish comparison rules and how to use them in guardrails or update prompts.
+- **Config Watcher** – covers the async file watcher, builder options, and patterns for hot-reloading configs.
+- **Startup Banner** – demonstrates printing MiniMessage banners from bundled resources or inline strings during plugin boot.
+- **MessageService** – details the shared localization loader, placeholder helpers, and prefix formatting utilities.
+- **LangLoader** – focuses on discovering bundled locales, syncing them to disk, and logging merged keys for admins.
+- **ServerMatcher** – teaches how to declare supported Minecraft versions, enforce policies, and warn or disable when unsupported.
 
-Happy hacking! 🚀
+Happy coding! 🚀
