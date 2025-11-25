@@ -1,5 +1,3 @@
-# LangLoader 📦
-
 Low-level helper that discovers bundled `lang/*.yml` resources, copies them into the plugin data folder, and keeps user-edited files in sync with new defaults.
 
 ## Why Use It? 🎯
