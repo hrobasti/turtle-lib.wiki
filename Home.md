@@ -49,7 +49,7 @@ dependencies {
 - Shade TurtleLib into your plugin jar, e.g. with the [Shadow](https://gradleup.com/shadow/) plugin, as Timberella and UnderwaterTrees do.
 - TurtleLib declares Paper API as `compileOnly`, so declare it `compileOnly` in your plugin too. Gson and Adventure/MiniMessage come with it; don't declare or shade your own copies.
 - [LocaleFileChecker](LocaleFileChecker) is only meant for unit tests. Keep it out of the shaded jar with `exclude 'net/kroet/turtlelib/helper/LocaleFileChecker*'` in the `shadowJar` block.
-- TurtleLib is under the MIT License, which asks you to keep its copyright and license notice with every copy, so ship it in your jar. TurtleLib's jar has it as `META-INF/LICENSE`, where shading tends to drop it or overwrite it with your own license; Timberella and UnderwaterTrees therefore exclude that file in `shadowJar` and ship the text as `licenses/turtle-lib-MIT.txt` instead.
+- TurtleLib is under the MIT License, which asks you to keep its copyright and license notice with every copy, so ship it in your jar. TurtleLib's jar has it as `META-INF/LICENSE`, where shading tends to drop it or overwrite it with your own license; Timberella and UnderwaterTrees therefore exclude that file in `shadowJar` and ship the text as `licenses/turtle_lib_MIT.txt` instead.
 - Prefer a local copy? Put the jar into `libs/` and use `implementation(files('libs/turtle-lib-paper-<version>.jar'))`.
 
 ### 3️⃣ Work on TurtleLib Alongside a Plugin
