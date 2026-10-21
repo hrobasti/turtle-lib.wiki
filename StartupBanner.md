@@ -41,7 +41,7 @@ Print a MiniMessage-colored splash of ASCII art (or any text) each time your plu
 
 ## Banner Sources 🧩
 
-- TurtleLib ships no `banner.txt`; each plugin puts its own art into its `src/main/resources/banner.txt` (Timberella and UnderwaterTrees both do).
+- TurtleLib ships no `banner.txt`; each plugin puts its own art into its `src/main/resources/banner.txt` (Timberella and Underwater Trees both do).
 - Here's a starter piece of "EXAMPLE" art (generated with the FIGlet `small` font) you can paste
   into your own plugin's `src/main/resources/banner.txt` and tweak:
 

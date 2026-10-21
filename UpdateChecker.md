@@ -93,7 +93,7 @@ checker.checkAsync().thenAccept(info -> {
 
 ## Tips & Notes 💡
 
-- Each provider result includes its own success flag and error text. The checker already logs failed providers as `WARNING`, so don't log them a second time, or call `setLogFailures(false)` and show `errorMessage()` in your own, translated line, as Timberella and UnderwaterTrees do.
+- Each provider result includes its own success flag and error text. The checker already logs failed providers as `WARNING`, so don't log them a second time, or call `setLogFailures(false)` and show `errorMessage()` in your own, translated line, as Timberella and Underwater Trees do.
 - When every provider fails, treat it as "no data" instead of crashing startup and retry later.
 - Back off to hourly checks (`>= 1 hour`) to avoid rate limits and HTTP 429 responses.
 - Uses only public REST endpoints; no API tokens required.

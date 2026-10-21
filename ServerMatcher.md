@@ -94,4 +94,4 @@ public final class MyPlugin extends JavaPlugin {
 ## Relationships to Other Helpers 🔗
 
 - Uses [VersionComparator](VersionComparator) for range checks; exact versions and series compare as text.
-- Pair `onMismatch` with [MessageService](MessageService) to log the mismatch warning in the server's language, as Timberella and UnderwaterTrees do.
+- Pair `onMismatch` with [MessageService](MessageService) to log the mismatch warning in the server's language, as Timberella and Underwater Trees do.

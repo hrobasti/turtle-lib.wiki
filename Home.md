@@ -16,7 +16,7 @@ The jar lands in `dist/turtle-lib-paper-<version>.jar`, the sources jar in `dist
 
 ### 2️⃣ Add It to Your Plugin
 
-TurtleLib isn't published to a Maven repository. Tagged releases attach the jar to GitHub Releases, and Gradle reads it straight from there through an `ivy` repository. Wrap that repository in `exclusiveContent`, as Timberella and UnderwaterTrees do: the group `turtle-lib` is then looked up only there, and no other dependency is ever requested from GitHub.
+TurtleLib isn't published to a Maven repository. Tagged releases attach the jar to GitHub Releases, and Gradle reads it straight from there through an `ivy` repository. Wrap that repository in `exclusiveContent`, as Timberella and Underwater Trees do: the group `turtle-lib` is then looked up only there, and no other dependency is ever requested from GitHub.
 
 ```gradle
 repositories {
@@ -46,15 +46,15 @@ dependencies {
 }
 ```
 
-- Shade TurtleLib into your plugin jar, e.g. with the [Shadow](https://gradleup.com/shadow/) plugin, as Timberella and UnderwaterTrees do.
+- Shade TurtleLib into your plugin jar, e.g. with the [Shadow](https://gradleup.com/shadow/) plugin, as Timberella and Underwater Trees do.
 - TurtleLib declares Paper API as `compileOnly`, so declare it `compileOnly` in your plugin too. Gson and Adventure/MiniMessage come with it; don't declare or shade your own copies.
 - [LocaleFileChecker](LocaleFileChecker) is only meant for unit tests. Keep it out of the shaded jar with `exclude 'net/kroet/turtlelib/helper/LocaleFileChecker*'` in the `shadowJar` block.
-- TurtleLib is under the MIT License, which asks you to keep its copyright and license notice with every copy, so ship it in your jar. TurtleLib's jar has it as `META-INF/LICENSE`, where shading tends to drop it or overwrite it with your own license; Timberella and UnderwaterTrees therefore exclude that file in `shadowJar` and ship the text as `licenses/turtle_lib_MIT.txt` instead.
+- TurtleLib is under the MIT License, which asks you to keep its copyright and license notice with every copy, so ship it in your jar. TurtleLib's jar has it as `META-INF/LICENSE`, where shading tends to drop it or overwrite it with your own license; Timberella and Underwater Trees therefore exclude that file in `shadowJar` and ship the text as `licenses/turtle_lib_MIT.txt` instead.
 - Prefer a local copy? Put the jar into `libs/` and use `implementation(files('libs/turtle-lib-paper-<version>.jar'))`.
 
 ### 3️⃣ Work on TurtleLib Alongside a Plugin
 
-- Timberella and UnderwaterTrees: clone TurtleLib as a sibling (`../turtle-lib`) and build the plugin with `-PuseLocalTurtleLib=true`. The plugin then builds against that checkout instead of the release jar.
+- Timberella and Underwater Trees: clone TurtleLib as a sibling (`../turtle-lib`) and build the plugin with `-PuseLocalTurtleLib=true`. The plugin then builds against that checkout instead of the release jar.
 - Other projects: `./gradlew publishToMavenLocal` publishes `net.kroet.turtlelib:turtle-lib:<version>`. Add `mavenLocal { content { includeGroup 'net.kroet.turtlelib' } }` to the consumer's repositories and depend on `net.kroet.turtlelib:turtle-lib:<version>`. Keep the filter: an unfiltered `mavenLocal()` in front of `mavenCentral()` lets whatever is in your local Maven cache win for every dependency.
 
 ## Helpers 🧰
