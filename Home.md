@@ -41,7 +41,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly('io.papermc.paper:paper-api:26.3.build.49-alpha')
+    compileOnly('io.papermc.paper:paper-api:26.3.build.175-stable')
     implementation('turtle-lib:turtle-lib-paper:2.0.0') // must match a release tag and its asset name
 }
 ```
