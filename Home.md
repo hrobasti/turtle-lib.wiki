@@ -12,7 +12,7 @@ cd turtle-lib
 
 The build needs Java 25 and reads its Paper, JUnit and Gradle plugin versions from the repo's own version catalog `gradle/libs.versions.toml`, so a fresh standalone clone builds without any surrounding workspace.
 
-The jar lands in `dist/turtle-lib-paper-<version>.jar`, the sources jar in `dist/sources/`, each with a `.sha256` checksum next to it. `dist/` is wiped at the start of every build. `build` also runs the Spotless format check; `./gradlew spotlessApply` fixes formatting.
+The jar lands in `dist/turtle-lib-paper-<version>.jar`, the sources jar in `dist/sources/`, each with a `.sha256` checksum next to it. `dist/` is wiped at the start of every build. `build` also runs the Spotless format check (`./gradlew spotlessApply` fixes formatting) and `nullCheck`, a JSpecify null analysis with the Eclipse compiler and the rules in `config/jdt_null_analysis.prefs`.
 
 ### 2️⃣ Add It to Your Plugin
 
@@ -48,6 +48,7 @@ dependencies {
 
 - Shade TurtleLib into your plugin jar, e.g. with the [Shadow](https://gradleup.com/shadow/) plugin, as Timberella and Underwater Trees do.
 - TurtleLib declares Paper API as `compileOnly`, so declare it `compileOnly` in your plugin too. Gson and Adventure/MiniMessage come with it; don't declare or shade your own copies.
+- TurtleLib's packages are `@NullMarked` ([JSpecify](https://jspecify.dev/)): parameters and return values are non-null unless marked `@Nullable`. Add `compileOnly('org.jspecify:jspecify:1.0.0')` to see these markers in your IDE's null analysis; the annotations aren't needed at runtime, so don't shade them.
 - [LocaleFileChecker](LocaleFileChecker) is only meant for unit tests. Keep it out of the shaded jar with `exclude 'net/kroet/turtlelib/helper/LocaleFileChecker*'` in the `shadowJar` block.
 - TurtleLib is under the MIT License, which asks you to keep its copyright and license notice with every copy, so ship it in your jar. TurtleLib's jar has it as `META-INF/LICENSE`, where shading tends to drop it or overwrite it with your own license; Timberella and Underwater Trees therefore exclude that file in `shadowJar` and ship the text as `licenses/turtle_lib_MIT.txt` instead.
 - Prefer a local copy? Put the jar into `libs/` and use `implementation(files('libs/turtle-lib-paper-<version>.jar'))`.
